@@ -10,8 +10,6 @@ time_horizons= [1, 2, 3, 5, 10]    # Each corresponds to a column in Y
 # In datasets they use: alpha= 0.002, Average future mid-price
 # Movements are encoded as: upwards= 1, unchanged= 2, downwards= 3
 
-
-
 upwards_proportion = {}
 unchanged_proportion= {}
 downwards_proportion= {}
