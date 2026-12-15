@@ -1,26 +1,13 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from data_loader import load_data
 
-
-data= np.loadtxt("data/Train_Dst_NoAuction_DecPre_CF_7.txt")
-
-price_and_quantities= data[:40,:]
-prediction_targets= data[-5:,:]   # 149 rows in data, so negative index from -5
-
-
-X= data[:40,:].T                     # price and quantities 
-Y= prediction_targets= data[-5:,:].T # Prediction Targets
-
-# Rows represent observations
-
-print(X.shape)
-print(Y.shape)
-
+X, Y= load_data("data/Train_Dst_NoAuction_DecPre_CF_7.txt")
 
 time_horizons= [1, 2, 3, 5, 10]    # Each corresponds to a column in Y
 
 
-# In datasets they us: alpha= 0.002, Average future mid-price
+# In datasets they use: alpha= 0.002, Average future mid-price
 # Movements are encoded as: upwards= 1, unchanged= 2, downwards= 3
 
 
