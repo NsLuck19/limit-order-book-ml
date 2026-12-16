@@ -2,6 +2,7 @@ import numpy as np
 from data_loader import load_data
 from data_split import chronological_split
 from features import calculate_imbalance
+from sklearn.linear_model import LogisticRegression
 
 def predict_up_probability(imbalance, w, b):
     z = w * np.asarray(imbalance) + b
@@ -106,6 +107,9 @@ def compare_models(X_train, Y_train, X_val, Y_val, target_col):
     train_stack= np.column_stack((lvl_1_train, lvl_2_train))
     val_stack= np.column_stack((lvl_1_val, lvl_2_val))
 
+    reference= LogisticRegression(alpha= 0, solver= "lbfgs", tol=1e-10)
+    reference.fit(train_stack, y_train_up)
+
     p_base= np.mean(y_train_up)
     w_base= np.array([0.0])
     b_base= np.log(p_base/(1 - p_base))
@@ -120,6 +124,11 @@ def compare_models(X_train, Y_train, X_val, Y_val, target_col):
     lvl_1_loss= mean_log_loss_matrix(val_stack[:,:1], y_val_up, w1, b1)
 
     lvl_1_and_2_loss= mean_log_loss_matrix(val_stack, y_val_up, w_1_2, b_1_2)
+
+    reference_mean_log_loss= mean_log_loss_matrix(val_stack, y_val_up,reference.coef_[0], reference.intercept_[0])
+
+    print(f"Reference Weights: {reference.coef_[0]}")
+    print(f"Reference Log Loss: {reference_mean_log_loss}")
 
     return loss_base, lvl_1_loss, lvl_1_and_2_loss
 
