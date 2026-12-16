@@ -1,10 +1,11 @@
 import numpy as np
 
-def calculate_imbalance(X):
+def calculate_imbalance(X, level= 1):
     # Returns the a vector of the order book imbalance at each observation
 
-    best_ask_volumes= X[:, 1]
-    best_bid_volumes= X[:, 3]
+    offset= 4 * (level - 1)
+    best_ask_volumes= X[:, offset + 1]
+    best_bid_volumes= X[:, offset + 3]
 
     denominator_vector = best_ask_volumes + best_bid_volumes
 
@@ -66,7 +67,7 @@ def calculate_conditional_probabilities(imbalance_vector, movement_prediction_ve
 def main():
 
     # Testing validity of imbalance function
-    
+
     X_test = np.array([
     [101, 10, 100, 30],
     [101, 30, 100, 10],
